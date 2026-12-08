@@ -24,6 +24,30 @@
           "value": "在 3n+2 的奇数子进程 6n+5 上，该同余把标记分拆四元组计数的公共因子从 9 提高到 27。"
         }
       },
+      "review": {
+        "boundary_cases": "n=0 gives size 5 and is included. Zero-size components have the unique empty marked partition, and repeated equal parts of multiplicity j give j distinct marking choices.",
+        "correspondence": {
+          "conclusion": "The target asserts divisibility by 3^3=27 on every term of the progression 6n+5, exactly the first displayed congruence. The original does not impose sharpness as a conjunct.",
+          "correspondence": "The sigma type and dependent function count designated choices at each present size, the indexed finsupp antidiagonal encodes ordered components with total size, Nat.card counts the finite type, and raising 3 to the third power and using divisibility is equivalent to the original congruence.",
+          "definitions": "A marked partition is a partition of m into positive parts, with one choice in Fin(count) for each part size in its multiset support. MarkedTuple is a dependent sum over nonnegative component sizes supported on range k with sum m, with a marked partition for each indexed size. In particular k=4 gives ordered quadruples. A is Nat.card of this finite type.",
+          "hypotheses": "The only varying input is the nonnegative integer n; Lean uses ℕ. The tuple arity is fixed at 4, the total size is 6*n+5, and no parity restrictions are imposed on individual parts.",
+          "reviewer": "site-review-KQYfJN4WVx6RLrGPZJ5M7sO3fmLiq3sOnjMI9lTTsuw",
+          "scope": "Daniel Yaqubi and Madjid Mirzavaziri, arXiv:2611.05623v2 (28 November 2026), Definition 2.1 and Conjecture 6.4(b), p. 19, first congruence. The separate A_7(12n+11) congruence is registered in 5614. Remark 6.6 credits Hao Xiao; his DOI 10.5281/zenodo.24621558, Theorem 1(3), proves the complete first progression via Lemma 3 and Table 1. Independent integer and rational computations give P={5}, cusp minima -5/3,-2/3,-1/3,0, nu=27/2, and all 14 residues zero mod 27. The fixed upstream provides the count bridge; a formal all-n congruence is still missing.",
+          "source_statement": "arXiv:2611.05623v2, §6 Conjecture 6.4(b) first congruence, p.19: A_4(6n+5) ≡ 0 (mod 3^3), for all n≥0."
+        },
+        "dependencies": "Mathlib Nat.Partition, Finset.finsuppAntidiag and Nat.card. Independent Lean 4.35.0 compilation against Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 succeeds. The fixed TrureTuring declaration DesignatedSummands.marked_count_coeff at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 identifies this very count with the coefficient of F^k, where F=f6/(f1 f2 f3). The independently compiled count equality and coefficient bridge use only standard Lean axioms.",
+        "domains": "Natural component sizes, positive part sizes, finite marked choices, natural n, arity four.",
+        "evidence": {
+          "audit_sha256": "668feae52625087eaae8985ab81b1b74d215214bfe466cc1ec992b328a94472b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "00ce79b4a8178daa7088b729d4a0cf0221c5605b254dbd582d0fa8d263a4532e"
+        },
+        "nonvacuity": "For every total size m, put the partition of m into ones in the first component (the empty partition if m=0), and empty partitions in the other three. The finite set of quadruples is inhabited; the count is also independently checked at m=5 as 540.",
+        "preparer": "site-publication-03ef23d4f93462612d6aa952fd2478a8ef492b22",
+        "reviewer": "site-review-KQYfJN4WVx6RLrGPZJ5M7sO3fmLiq3sOnjMI9lTTsuw",
+        "source_sha256": "8dd921d051b5d90a806488e5fe6feb1113171491c5b2b6f32f07d9f617e7a27c",
+        "target_digest": "92d7a3a52ada392676e8443397750a6d0191188bbf088b65a25b98d2f8da5e79"
+      },
       "source": {
         "authors": [
           "Daniel Yaqubi",
@@ -35,7 +59,7 @@
         "revision": "03ef23d4f93462612d6aa952fd2478a8ef492b22",
         "sha256": "8dd921d051b5d90a806488e5fe6feb1113171491c5b2b6f32f07d9f617e7a27c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "92d7a3a52ada392676e8443397750a6d0191188bbf088b65a25b98d2f8da5e79"
     }
   }
