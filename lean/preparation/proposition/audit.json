@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 gives size 5 and is included. Zero-size components have the unique empty marked partition, and repeated equal parts of multiplicity j give j distinct marking choices.",
+      "clause": "marked-partition",
+      "conclusion": "The dependent function selects exactly one of the counted occurrences of each size.",
+      "definitions": "A marked partition is a partition of m into positive parts, with one choice in Fin(count) for each part size in its multiset support. MarkedTuple is a dependent sum over nonnegative component sizes supported on range k with sum m, with a marked partition for each indexed size. In particular k=4 gives ordered quadruples. A is Nat.card of this finite type.",
+      "dependencies": "Mathlib Nat.Partition, Finset.finsuppAntidiag and Nat.card. Independent Lean 4.35.0 compilation against Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 succeeds. The fixed TrureTuring declaration DesignatedSummands.marked_count_coeff at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 identifies this very count with the coefficient of F^k, where F=f6/(f1 f2 f3). The independently compiled count equality and coefficient bridge use only standard Lean axioms.",
+      "hypotheses": "The only varying input is the nonnegative integer n; Lean uses ℕ. The tuple arity is fixed at 4, the total size is 6*n+5, and no parity restrictions are imposed on individual parts.",
+      "nonvacuity": "For every total size m, put the partition of m into ones in the first component (the empty partition if m=0), and empty partitions in the other three. The finite set of quadruples is inhabited; the count is also independently checked at m=5 as 540.",
+      "quantifiers": "For every size m and every p of that size, choose an index once for each distinct part size.",
+      "scope_and_credit": "Daniel Yaqubi and Madjid Mirzavaziri, arXiv:2611.05623v2 (28 November 2026), Definition 2.1 and Conjecture 6.4(b), p. 19, first congruence. The separate A_7(12n+11) congruence is registered in 5614. Remark 6.6 credits Hao Xiao; his DOI 10.5281/zenodo.24621558, Theorem 1(3), proves the complete first progression via Lemma 3 and Table 1. Independent integer and rational computations give P={5}, cusp minima -5/3,-2/3,-1/3,0, nu=27/2, and all 14 residues zero mod 27. The fixed upstream provides the count bridge; a formal all-n congruence is still missing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 gives size 5 and is included. Zero-size components have the unique empty marked partition, and repeated equal parts of multiplicity j give j distinct marking choices.",
+      "clause": "ordered-quadruples",
+      "conclusion": "All ordered quadruples of total size m are represented once by their indexed size assignment and component partitions.",
+      "definitions": "A marked partition is a partition of m into positive parts, with one choice in Fin(count) for each part size in its multiset support. MarkedTuple is a dependent sum over nonnegative component sizes supported on range k with sum m, with a marked partition for each indexed size. In particular k=4 gives ordered quadruples. A is Nat.card of this finite type.",
+      "dependencies": "Mathlib Nat.Partition, Finset.finsuppAntidiag and Nat.card. Independent Lean 4.35.0 compilation against Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 succeeds. The fixed TrureTuring declaration DesignatedSummands.marked_count_coeff at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 identifies this very count with the coefficient of F^k, where F=f6/(f1 f2 f3). The independently compiled count equality and coefficient bridge use only standard Lean axioms.",
+      "hypotheses": "The only varying input is the nonnegative integer n; Lean uses ℕ. The tuple arity is fixed at 4, the total size is 6*n+5, and no parity restrictions are imposed on individual parts.",
+      "nonvacuity": "For every total size m, put the partition of m into ones in the first component (the empty partition if m=0), and empty partitions in the other three. The finite set of quadruples is inhabited; the count is also independently checked at m=5 as 540.",
+      "quantifiers": "The four indexed components have arbitrary nonnegative sizes summing to m.",
+      "scope_and_credit": "Daniel Yaqubi and Madjid Mirzavaziri, arXiv:2611.05623v2 (28 November 2026), Definition 2.1 and Conjecture 6.4(b), p. 19, first congruence. The separate A_7(12n+11) congruence is registered in 5614. Remark 6.6 credits Hao Xiao; his DOI 10.5281/zenodo.24621558, Theorem 1(3), proves the complete first progression via Lemma 3 and Table 1. Independent integer and rational computations give P={5}, cusp minima -5/3,-2/3,-1/3,0, nu=27/2, and all 14 residues zero mod 27. The fixed upstream provides the count bridge; a formal all-n congruence is still missing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 gives size 5 and is included. Zero-size components have the unique empty marked partition, and repeated equal parts of multiplicity j give j distinct marking choices.",
+      "clause": "count",
+      "conclusion": "The cardinality agrees with the generating function coefficient of Definition 2.1 by the verified count bridge.",
+      "definitions": "A marked partition is a partition of m into positive parts, with one choice in Fin(count) for each part size in its multiset support. MarkedTuple is a dependent sum over nonnegative component sizes supported on range k with sum m, with a marked partition for each indexed size. In particular k=4 gives ordered quadruples. A is Nat.card of this finite type.",
+      "dependencies": "Mathlib Nat.Partition, Finset.finsuppAntidiag and Nat.card. Independent Lean 4.35.0 compilation against Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 succeeds. The fixed TrureTuring declaration DesignatedSummands.marked_count_coeff at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 identifies this very count with the coefficient of F^k, where F=f6/(f1 f2 f3). The independently compiled count equality and coefficient bridge use only standard Lean axioms.",
+      "hypotheses": "The only varying input is the nonnegative integer n; Lean uses ℕ. The tuple arity is fixed at 4, the total size is 6*n+5, and no parity restrictions are imposed on individual parts.",
+      "nonvacuity": "For every total size m, put the partition of m into ones in the first component (the empty partition if m=0), and empty partitions in the other three. The finite set of quadruples is inhabited; the count is also independently checked at m=5 as 540.",
+      "quantifiers": "The count is taken over the entire finite type of indexed marked tuples.",
+      "scope_and_credit": "Daniel Yaqubi and Madjid Mirzavaziri, arXiv:2611.05623v2 (28 November 2026), Definition 2.1 and Conjecture 6.4(b), p. 19, first congruence. The separate A_7(12n+11) congruence is registered in 5614. Remark 6.6 credits Hao Xiao; his DOI 10.5281/zenodo.24621558, Theorem 1(3), proves the complete first progression via Lemma 3 and Table 1. Independent integer and rational computations give P={5}, cusp minima -5/3,-2/3,-1/3,0, nu=27/2, and all 14 residues zero mod 27. The fixed upstream provides the count bridge; a formal all-n congruence is still missing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 gives size 5 and is included. Zero-size components have the unique empty marked partition, and repeated equal parts of multiplicity j give j distinct marking choices.",
+      "clause": "first-congruence",
+      "conclusion": "The target asserts divisibility by 3^3=27 on every term of the progression 6n+5, exactly the first displayed congruence. The original does not impose sharpness as a conjunct.",
+      "definitions": "A marked partition is a partition of m into positive parts, with one choice in Fin(count) for each part size in its multiset support. MarkedTuple is a dependent sum over nonnegative component sizes supported on range k with sum m, with a marked partition for each indexed size. In particular k=4 gives ordered quadruples. A is Nat.card of this finite type.",
+      "dependencies": "Mathlib Nat.Partition, Finset.finsuppAntidiag and Nat.card. Independent Lean 4.35.0 compilation against Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 succeeds. The fixed TrureTuring declaration DesignatedSummands.marked_count_coeff at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 identifies this very count with the coefficient of F^k, where F=f6/(f1 f2 f3). The independently compiled count equality and coefficient bridge use only standard Lean axioms.",
+      "hypotheses": "The only varying input is the nonnegative integer n; Lean uses ℕ. The tuple arity is fixed at 4, the total size is 6*n+5, and no parity restrictions are imposed on individual parts.",
+      "nonvacuity": "For every total size m, put the partition of m into ones in the first component (the empty partition if m=0), and empty partitions in the other three. The finite set of quadruples is inhabited; the count is also independently checked at m=5 as 540.",
+      "quantifiers": "Every integer n≥0 is quantified, including n=0.",
+      "scope_and_credit": "Daniel Yaqubi and Madjid Mirzavaziri, arXiv:2611.05623v2 (28 November 2026), Definition 2.1 and Conjecture 6.4(b), p. 19, first congruence. The separate A_7(12n+11) congruence is registered in 5614. Remark 6.6 credits Hao Xiao; his DOI 10.5281/zenodo.24621558, Theorem 1(3), proves the complete first progression via Lemma 3 and Table 1. Independent integer and rational computations give P={5}, cusp minima -5/3,-2/3,-1/3,0, nu=27/2, and all 14 residues zero mod 27. The fixed upstream provides the count bridge; a formal all-n congruence is still missing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "00ce79b4a8178daa7088b729d4a0cf0221c5605b254dbd582d0fa8d263a4532e",
+  "repository": "lean4human/L4H-20261208-084232-5613-YaqubiMirzavaziriDesignatedSummandsConjecture64bFirst",
+  "reviewer_operation": "site-review-KQYfJN4WVx6RLrGPZJ5M7sO3fmLiq3sOnjMI9lTTsuw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Checked fixed v2 paper pp. 1–2, 5, 18–20, the source revision manuscript and registered Lean target, the bilingual published content, and the fixed upstream count theorem. The paper displays two separate congruences in 6.4(b); the reviewed title explicitly selects the first. Its quantifier, residue, modulus, arity, and marked-count definition are complete. Live public and administrative catalogue pages and details distinguish all neighboring subquestions, including the second congruence (A_7) at 5614. The source and credit agree with Hao Xiao's note and independent computations.",
+  "source_digest": "8dd921d051b5d90a806488e5fe6feb1113171491c5b2b6f32f07d9f617e7a27c",
+  "target_id": "proposition"
+}

@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Exactly one occurrence of each part size present in a component is designated.",
+      "id": "marked-partition",
+      "lean_fragment": "Σ p : m.Partition, (i : p.parts.toFinset) → Fin (p.parts.count i.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_4(m)$ count ordered quadruples of partitions with designated summands of total size $m$.",
+      "id": "ordered-quadruples",
+      "lean_fragment": "Σ sizes : (Finset.range k).finsuppAntidiag m,\n    (i : Finset.range k) → YaqubiMirzavaziri64bFirst.MarkedPartition (sizes.1 i.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Different choices of an occurrence of the same part size give distinct marked partitions.",
+      "id": "count",
+      "lean_fragment": "Nat.card (YaqubiMirzavaziri64bFirst.MarkedTuple k m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3^3\\mid A_4(6n+5).",
+      "id": "first-congruence",
+      "lean_fragment": "∀ n : ℕ, 3 ^ 3 ∣ YaqubiMirzavaziri64bFirst.A 4 (6 * n + 5)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-03ef23d4f93462612d6aa952fd2478a8ef492b22",
+  "reading": {
+    "en": {
+      "contribution": "Verify the first congruence in Conjecture 6.4(b) for the full nonnegative progression using the marked partition count in Definition 2.1.",
+      "credit": "Daniel Yaqubi and Madjid Mirzavaziri posed the conjecture. Their v2 Remark 6.6 credits Hao Xiao, whose Theorem 1(3) gives the written computer-assisted proof. The Lean definitions follow the fixed TrureTuring DesignatedSummands module.",
+      "motivation": "Theorem 3.3 gives exact common divisibility by 9 for A_4(3n+2). The odd subprogression 6n+5 is conjectured to have the stronger factor 27.",
+      "statement": "Let $A_4(m)$ count ordered quadruples of partitions with designated summands of total size $m$. Prove that for every integer $n\\ge 0$,\n\n$$\n3^3\\mid A_4(6n+5).\n$$",
+      "title": "Yaqubi–Mirzavaziri Conjecture 6.4(b), first congruence for quadruples of partitions with designated summands"
+    },
+    "zh": {
+      "contribution": "按定义 2.1 的标记分拆计数，验证猜想 6.4(b) 第一式在所有非负整数下标上成立。",
+      "credit": "Daniel Yaqubi 与 Madjid Mirzavaziri 提出该猜想。原论文 v2 注 6.6 归功于 Hao Xiao，后者定理 1(3) 给出计算机辅助的书面证明。Lean 计数定义沿用固定 TrureTuring 提交的 DesignatedSummands 模块。",
+      "motivation": "定理 3.3 给出 A_4(3n+2) 的最大公共三幂 9。本题考察其中奇数子进程 6n+5 上更强的模 27 整除性。",
+      "statement": "令 $A_4(m)$ 为总大小为 $m$ 的有序标记分拆四元组的个数。证明对每个整数 $n\\ge 0$，\n\n$$\n3^3\\mid A_4(6n+5).\n$$",
+      "title": "Yaqubi–Mirzavaziri 猜想 6.4(b) 第一条：标记分拆四元组的整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-084232-5613-YaqubiMirzavaziriDesignatedSummandsConjecture64bFirst",
+  "review_scope": {
+    "boundary_cases": "n=0 gives size 5 and is included. Zero-size components have the unique empty marked partition, and repeated equal parts of multiplicity j give j distinct marking choices.",
+    "correspondence": {
+      "conclusion": "The target asserts divisibility by 3^3=27 on every term of the progression 6n+5, exactly the first displayed congruence. The original does not impose sharpness as a conjunct.",
+      "correspondence": "The sigma type and dependent function count designated choices at each present size, the indexed finsupp antidiagonal encodes ordered components with total size, Nat.card counts the finite type, and raising 3 to the third power and using divisibility is equivalent to the original congruence.",
+      "definitions": "A marked partition is a partition of m into positive parts, with one choice in Fin(count) for each part size in its multiset support. MarkedTuple is a dependent sum over nonnegative component sizes supported on range k with sum m, with a marked partition for each indexed size. In particular k=4 gives ordered quadruples. A is Nat.card of this finite type.",
+      "hypotheses": "The only varying input is the nonnegative integer n; Lean uses ℕ. The tuple arity is fixed at 4, the total size is 6*n+5, and no parity restrictions are imposed on individual parts.",
+      "reviewer": "site-review-KQYfJN4WVx6RLrGPZJ5M7sO3fmLiq3sOnjMI9lTTsuw",
+      "scope": "Daniel Yaqubi and Madjid Mirzavaziri, arXiv:2611.05623v2 (28 November 2026), Definition 2.1 and Conjecture 6.4(b), p. 19, first congruence. The separate A_7(12n+11) congruence is registered in 5614. Remark 6.6 credits Hao Xiao; his DOI 10.5281/zenodo.24621558, Theorem 1(3), proves the complete first progression via Lemma 3 and Table 1. Independent integer and rational computations give P={5}, cusp minima -5/3,-2/3,-1/3,0, nu=27/2, and all 14 residues zero mod 27. The fixed upstream provides the count bridge; a formal all-n congruence is still missing.",
+      "source_statement": "arXiv:2611.05623v2, §6 Conjecture 6.4(b) first congruence, p.19: A_4(6n+5) ≡ 0 (mod 3^3), for all n≥0."
+    },
+    "dependencies": "Mathlib Nat.Partition, Finset.finsuppAntidiag and Nat.card. Independent Lean 4.35.0 compilation against Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 succeeds. The fixed TrureTuring declaration DesignatedSummands.marked_count_coeff at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 identifies this very count with the coefficient of F^k, where F=f6/(f1 f2 f3). The independently compiled count equality and coefficient bridge use only standard Lean axioms.",
+    "domains": "Natural component sizes, positive part sizes, finite marked choices, natural n, arity four.",
+    "nonvacuity": "For every total size m, put the partition of m into ones in the first component (the empty partition if m=0), and empty partitions in the other three. The finite set of quadruples is inhabited; the count is also independently checked at m=5 as 540.",
+    "preparer": "site-publication-03ef23d4f93462612d6aa952fd2478a8ef492b22",
+    "reviewer": "site-review-KQYfJN4WVx6RLrGPZJ5M7sO3fmLiq3sOnjMI9lTTsuw",
+    "source_sha256": "8dd921d051b5d90a806488e5fe6feb1113171491c5b2b6f32f07d9f617e7a27c",
+    "target_digest": "92d7a3a52ada392676e8443397750a6d0191188bbf088b65a25b98d2f8da5e79"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Yaqubi",
+      "Madjid Mirzavaziri"
+    ],
+    "locator": "arXiv:2611.05623v2, §6, Conjecture 6.4(b), first congruence, p. 19. Definition 2.1, §2, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed this congruence in Conjecture 6.4(b). Their Theorem 3.3 gives the common factor 9 for A_4 on the whole progression 3n+2. Their Remark 6.6 credits Hao Xiao with proving Conjectures 6.3 and 6.4 using Radu’s algorithm. Hao Xiao proves 27 divides A_4(6n+5) for every n ≥ 0 in Theorem 1(3) of his note (DOI 10.5281/zenodo.24621558). Lemma 3, §3 and Table 1 reduce this progression to the 14 coefficients at 0 ≤ n ≤ 13. The first term A_4(5) = 540 also witnesses that the common power of 3 on 6n+5 is exactly 27.",
+    "revision": "03ef23d4f93462612d6aa952fd2478a8ef492b22",
+    "sha256": "8dd921d051b5d90a806488e5fe6feb1113171491c5b2b6f32f07d9f617e7a27c"
+  },
+  "source_digest": "8dd921d051b5d90a806488e5fe6feb1113171491c5b2b6f32f07d9f617e7a27c",
+  "sources": {
+    "README.md": {
+      "sha256": "8dd921d051b5d90a806488e5fe6feb1113171491c5b2b6f32f07d9f617e7a27c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.GenFun\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/- The marked partition and tuple definitions follow TrureTuring (Apache-2.0),\n   D5/S3/Combinatorics/Partitions/DesignatedSummands.lean at\n   83f09341cbb0bcc9a12ebf34cc5329ef751faf20. -/\n\n/-- A partition with one actual occurrence marked for each part size present. -/\ndef YaqubiMirzavaziri64bFirst.MarkedPartition (m : ℕ) :=\n  Σ p : m.Partition, (i : p.parts.toFinset) → Fin (p.parts.count i.1)\n\n/-- Ordered marked partitions of total size `m`, allowing empty components. -/\ndef YaqubiMirzavaziri64bFirst.MarkedTuple (k m : ℕ) :=\n  Σ sizes : (Finset.range k).finsuppAntidiag m,\n    (i : Finset.range k) → YaqubiMirzavaziri64bFirst.MarkedPartition (sizes.1 i.1)\n\n/-- The count `A_k(m)` of Definition 2.1. -/\nnoncomputable def YaqubiMirzavaziri64bFirst.A (k m : ℕ) : ℕ :=\n  Nat.card (YaqubiMirzavaziri64bFirst.MarkedTuple k m)\n\n/-- arXiv:2611.05623v2, Conjecture 6.4(b), first congruence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ^ 3 ∣ YaqubiMirzavaziri64bFirst.A 4 (6 * n + 5)\n",
+    "state": "preparing",
+    "target_digest": "92d7a3a52ada392676e8443397750a6d0191188bbf088b65a25b98d2f8da5e79"
+  },
+  "target_id": "proposition"
+}
