@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-084232-5613-YaqubiMirzavaziriDesignatedSummandsConjecture64bFirst",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A_4(m)$ count ordered quadruples of partitions with designated summands of total size $m$. Prove that for every integer $n\\ge 0$,\n\n$$\n3^3\\mid A_4(6n+5).\n$$",
+          "title": "Yaqubi–Mirzavaziri Conjecture 6.4(b), first congruence for quadruples of partitions with designated summands",
+          "value": "On the odd subprogression 6n+5 of 3n+2, the congruence improves the common factor for the marked-quadruple counts from 9 to 27."
+        },
+        "zh": {
+          "statement": "令 $A_4(m)$ 为总大小为 $m$ 的有序标记分拆四元组的个数。证明对每个整数 $n\\ge 0$，\n\n$$\n3^3\\mid A_4(6n+5).\n$$",
+          "title": "Yaqubi–Mirzavaziri 猜想 6.4(b) 第一条：标记分拆四元组的整除性",
+          "value": "在 3n+2 的奇数子进程 6n+5 上，该同余把标记分拆四元组计数的公共因子从 9 提高到 27。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Yaqubi",
+          "Madjid Mirzavaziri"
+        ],
+        "locator": "arXiv:2611.05623v2, §6, Conjecture 6.4(b), first congruence, p. 19. Definition 2.1, §2, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed this congruence in Conjecture 6.4(b). Their Theorem 3.3 gives the common factor 9 for A_4 on the whole progression 3n+2. Their Remark 6.6 credits Hao Xiao with proving Conjectures 6.3 and 6.4 using Radu’s algorithm. Hao Xiao proves 27 divides A_4(6n+5) for every n ≥ 0 in Theorem 1(3) of his note (DOI 10.5281/zenodo.24621558). Lemma 3, §3 and Table 1 reduce this progression to the 14 coefficients at 0 ≤ n ≤ 13. The first term A_4(5) = 540 also witnesses that the common power of 3 on 6n+5 is exactly 27.",
+        "revision": "03ef23d4f93462612d6aa952fd2478a8ef492b22",
+        "sha256": "8dd921d051b5d90a806488e5fe6feb1113171491c5b2b6f32f07d9f617e7a27c"
+      },
+      "state": "preparing",
+      "target_digest": "92d7a3a52ada392676e8443397750a6d0191188bbf088b65a25b98d2f8da5e79"
+    }
+  }
 }
